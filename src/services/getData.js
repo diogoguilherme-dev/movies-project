@@ -6,7 +6,7 @@ export async function getMovies() {
     data: { results }
   } = await api.get('/movie/popular')
 
-  return results[0]
+  return results[3]
 }
 
 // ==== Busca os filmes mais bem avaliados ===
@@ -27,7 +27,7 @@ export async function getTopSeries() {
   return results
 }
 
-// ==== Busca os filmes mais populares ===
+// ==== Busca os series mais populares ===
 export async function getPopularSeries() {
   const {
     data: { results }
@@ -53,6 +53,7 @@ export async function getMovieVideos(movieId) {
 
   return results
 }
+
 
 export async function getMovieCredits(movieId) {
   const {

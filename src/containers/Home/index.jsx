@@ -58,9 +58,9 @@ function Home() {
               <p>{movie.overview}</p>
               <ContainerButtons>
                 <Button red onClick={() => navigate(`/detalhes/${movie.id}`)}>
-                  Assista agora
+                  Mais detalhes
                 </Button>
-                <Button onClick={() => setShowModal(true)}> 
+                <Button onClick={() => setShowModal(true)}>
                   Assista ao Trailer
                 </Button>
               </ContainerButtons>

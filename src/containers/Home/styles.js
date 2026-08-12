@@ -63,6 +63,7 @@ export const Poster = styled.div`
   img {
     width: 400px;
     border-radius: 30px;
+    object-fit: cover;
     animation: ${scale} 0.5s linear;
   }
 `
