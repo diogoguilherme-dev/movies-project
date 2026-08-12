@@ -1,16 +1,66 @@
-# React + Vite
+🎬 Movies Project
+Uma aplicação web moderna e reativa para exploração e navegação em catálogos de filmes, consumindo dados em tempo real da API REST do The Movie Database (TMDB).
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+📌 Sobre o Projeto
+O Movies Project foi desenvolvido para proporcionar uma experiência interativa, rápida e fluida de navegação por catálogos cinematográficos. A aplicação consome metadados atualizados (pôsteres, sinopses, avaliações, gêneros e lançamentos) em tempo real por meio da API do TMDB.
 
-Currently, two official plugins are available:
+✨ Principais Funcionalidades
+🔍 Busca em Tempo Real: Pesquisa rápida de títulos com integração à API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+🎠 Carrosséis Interativos: Carrosséis responsivos e deslizantes impulsionados pelo Swiper.js para exibição de filmes populares e lançamentos.
 
-## React Compiler
+🗺️ Navegação Multipáginas: Roteamento dinâmico e fluído gerenciado pelo React Router.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🎨 Estilização Escopada: Componentização visual moderna e responsiva utilizando Styled-components.
 
-## Expanding the ESLint configuration
+⚡ Consumo Eficiente de Dados: Requisições assíncronas otimizadas com Axios.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+🛠️ Tecnologias e Bibliotecas
+React: Biblioteca principal para construção da interface de usuário.
+
+Axios: Cliente HTTP para consumo da API REST do TMDB.
+
+Styled-components: Estilização baseada em CSS-in-JS para componentes modulares e reutilizáveis.
+
+React Router: Gerenciamento de rotas e navegação SPA (Single Page Application).
+
+Swiper: Biblioteca para criação de carrosséis e sliders touch-friendly.
+
+TMDB API: Fonte dos dados cinematográficos.
+
+🔒 Segurança e Autenticação
+Seguindo as recomendações oficiais de segurança da documentação do TMDB, a autenticação das requisições deve ser feita preferencialmente via API Read Access Token (v4) enviado no cabeçalho HTTP (Authorization: Bearer <TOKEN>), evitando a exposição direta da API Key pública em URLs e arquivos de controle de versão.
+
+🚀 Como Executar o Projeto
+Pré-requisitos
+Certifique-se de ter instalado em sua máquina:
+
+Node.js (versão LTS recomendada)
+
+Gerenciador de pacotes (npm ou yarn)
+
+Passo a passo
+Clone este repositório:
+git clone https://github.com/diogoguilherme-dev/movies-project.git
+
+Acesse o diretório do projeto:
+cd movies-project
+
+Instale as dependências:
+npm install
+
+Configure as Variáveis de Ambiente:
+Crie um arquivo .env na raiz do projeto contendo o seu token de acesso:
+REACT_APP_TMDB_READ_TOKEN=seu_bearer_token_aqui
+
+Inicie a aplicação:
+npm start
+
+Acesse a aplicação no seu navegador em http://localhost:5173/.
+
+👨‍💻 Autor
+Desenvolvido por Diogo Guilherme Rosa Batista.
+
+LinkedIn: https://linkedin.com/in/diogo-batista-dev
+
+GitHub: https://github.com/diogoguilherme-dev
