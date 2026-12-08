@@ -9,7 +9,7 @@ function Header() {
   const { pathname } = useLocation()
 
   window.onscroll = () => {
-    if (window.pageYOffset > 150 ){
+    if (window.pageYOffset > 150) {
       setChangeBackground(true)
     } else {
       setChangeBackground(false)
@@ -24,7 +24,7 @@ function Header() {
           <Link to="/">Home</Link>
         </Li>
         <Li $isActive={pathname.includes('filmes')}>
-          <Link to="/filmes">FIlmes</Link>
+          <Link to="/filmes">Filmes</Link>
         </Li>
       </Menu>
     </Container>
