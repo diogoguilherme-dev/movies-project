@@ -16,11 +16,11 @@ import { Background, Info, Poster, Container, ContainerButtons } from './styles'
 
 function Home() {
   const [showModal, setShowModal] = useState(false)
-  const [movie, setMovie] = useState()
-  const [topMovies, setTopMovies] = useState()
-  const [topSeries, setTopSeries] = useState()
-  const [popularSeries, setPopularSeries] = useState()
-  const [topPeople, setTopPeople] = useState()
+  const [movie, setMovie] = useState({})
+  const [topMovies, setTopMovies] = useState([])
+  const [topSeries, setTopSeries] = useState([])
+  const [popularSeries, setPopularSeries] = useState([])
+  const [topPeople, setTopPeople] = useState([])
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -50,14 +50,17 @@ function Home() {
       {movie && (
         <Background $img={getImages(movie.backdrop_path)}>
           {showModal && (
-            <Modal movieId={movie.id} setShowModal={setShowModal} />
+            <Modal type="filme" dataId={movie.id} setShowModal={setShowModal} />
           )}
           <Container>
             <Info>
               <h1>{movie.title}</h1>
               <p>{movie.overview}</p>
               <ContainerButtons>
-                <Button red onClick={() => navigate(`/detalhes/${movie.id}`)}>
+                <Button
+                  red
+                  onClick={() => navigate(`/detalhes/movie/${movie.id}`)}
+                >
                   Mais detalhes
                 </Button>
                 <Button onClick={() => setShowModal(true)}>
@@ -71,10 +74,16 @@ function Home() {
           </Container>
         </Background>
       )}
-      {topMovies && <Slider info={topMovies} title={'Top Filmes'} />}
-      {topSeries && <Slider info={topSeries} title={'Top Séries'} />}
+      {topMovies && (
+        <Slider info={topMovies} title={'Top Filmes'} type="movie" />
+      )}
+      {topSeries && <Slider info={topSeries} title={'Top Séries'} type="tv" />}
       {popularSeries && (
-        <Slider info={popularSeries} title={'Séries mais Populares'} />
+        <Slider
+          info={popularSeries}
+          title={'Séries mais Populares'}
+          type="tv"
+        />
       )}
       {topPeople && (
         <Slider info={topPeople} title={'Artístas mais Populares'} />

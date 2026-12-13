@@ -36,7 +36,11 @@ function Movies() {
       {movie && (
         <Background $image={getImages(topMovies[0].backdrop_path)}>
           {showModal && (
-            <Modal movieId={topMovies[0].id} setShowModal={setShowModal} />
+            <Modal
+              type="filme"
+              dataId={topMovies[0].id}
+              setShowModal={setShowModal}
+            />
           )}
           <Container>
             <Info>
@@ -45,9 +49,9 @@ function Movies() {
               <ContainerButtons>
                 <Button
                   red
-                  onClick={() => navigate(`/detalhes/${topMovies[0].id}`)}
+                  onClick={() => navigate(`/detalhes/movie/${topMovies[0].id}`)}
                 >
-                  Assista agora
+                  Mais detalhes
                 </Button>
                 <Button onClick={() => setShowModal(true)}>
                   Assista ao Trailler
@@ -60,8 +64,16 @@ function Movies() {
           </Container>
         </Background>
       )}
-      {topMovies && <Slider info={topMovies} title={'Melhor Avaliados'} />}
-      {nowPlayingMovies && <Slider info={nowPlayingMovies} title={'Mais assistidos do Momento'}/>}
+      {topMovies && (
+        <Slider info={topMovies} title={'Melhor Avaliados'} type="movie" />
+      )}
+      {nowPlayingMovies && (
+        <Slider
+          info={nowPlayingMovies}
+          title={'Mais assistidos do Momento'}
+          type="movie"
+        />
+      )}
     </>
   )
 }

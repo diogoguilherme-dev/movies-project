@@ -13,6 +13,7 @@ export default createGlobalStyle`
     body {
         background: #000;
         scroll-behavior: smooth;
+        overflow-x: hidden;
     }
 
     body::-webkit-scrollbar {
