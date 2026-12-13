@@ -18,24 +18,6 @@ export async function getTopMovies() {
   return results
 }
 
-// ==== Busca as séries mais bem avaliadas ===
-export async function getTopSeries() {
-  const {
-    data: { results }
-  } = await api.get('/tv/top_rated')
-
-  return results
-}
-
-// ==== Busca os series mais populares ===
-export async function getPopularSeries() {
-  const {
-    data: { results }
-  } = await api.get('/tv/popular')
-
-  return results
-}
-
 // ==== Busca os atores mais bem avaliados ===
 export async function getTopPeople() {
   const {
@@ -45,7 +27,6 @@ export async function getTopPeople() {
   return results
 }
 
-// ==== Busca o filme pelo ID ====
 export async function getMovieVideos(movieId) {
   const {
     data: { results }
@@ -53,7 +34,6 @@ export async function getMovieVideos(movieId) {
 
   return results
 }
-
 
 export async function getMovieCredits(movieId) {
   const {
@@ -76,10 +56,65 @@ export async function getMovieById(movieId) {
   return data
 }
 
-export async function getNowPlayingMovies(){
-  const { 
-    data: {results}
-   } = await api.get(`movie/now_playing`)
+export async function getNowPlayingMovies() {
+  const {
+    data: { results }
+  } = await api.get(`movie/now_playing`)
 
+  return results
+}
+
+// ROTAS SERIE
+export async function getSeries() {
+  const {
+    data: { results }
+  } = await api.get('/tv/popular')
+
+  return results[3]
+}
+
+// ==== Busca as séries mais bem avaliadas ===
+export async function getTopSeries() {
+  const {
+    data: { results }
+  } = await api.get('/tv/top_rated')
+
+  return results
+}
+
+// ==== Busca os series mais populares ===
+export async function getPopularSeries() {
+  const {
+    data: { results }
+  } = await api.get('/tv/popular')
+
+  return results
+}
+
+export async function getSerieById(SerieId) {
+  const { data } = await api.get(`tv/${SerieId}`)
+  return data
+}
+
+export async function getSerieVideos(serieId) {
+  const {
+    data: { results }
+  } = await api.get(`/tv/${serieId}/videos`)
+
+  return results
+}
+
+export async function getSerieCredits(serieId) {
+  const {
+    data: { cast }
+  } = await api.get(`tv/${serieId}/credits`)
+
+  return cast
+}
+
+export async function getSerieSimilar(serieId) {
+  const {
+    data: { results }
+  } = await api.get(`tv/${serieId}/similar`)
   return results
 }
