@@ -70,7 +70,7 @@ function Detail() {
               <img src={getImages(data.poster_path)} />
             </Cover>
             <Info>
-              <h2>{data.title}</h2>
+              <h2>{data.title || data.name}</h2>
               <SpanGenres genres={data.genres} />
               <p>{data.overview}</p>
               <div>{data && <Credits credits={dataCredits} />}</div>
