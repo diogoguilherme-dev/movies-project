@@ -3,7 +3,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import Card from '../Card'
 import { Container } from './styles'
 
-function Slider({ info, title }) {
+function Slider({ info, title, type }) {
   return (
     <>
       {info && title && (
@@ -17,7 +17,7 @@ function Slider({ info, title }) {
           >
             {info.map((item, index) => (
               <SwiperSlide key={index}>
-                <Card item={item} />
+                <Card type={type} item={item} />
               </SwiperSlide>
             ))}
           </Swiper>

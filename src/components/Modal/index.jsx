@@ -1,17 +1,29 @@
 import { useEffect, useState } from 'react'
 
-import { getMovieVideos } from '../../services/getData'
+import { getMovieVideos, getSerieVideos } from '../../services/getData'
 import { Background, Container } from './styles'
 
-function Modal({ movieId, setShowModal }) {
+function Modal({ type, dataId, setShowModal }) {
   const [movie, setMovie] = useState()
-  useEffect(() => {
-    async function getMovies() {
-      setMovie(await getMovieVideos(movieId))
-    }
 
-    getMovies()
+  useEffect(() => {
+    if (type === 'filme') {
+      async function getMovie() {
+        setMovie(await getMovieVideos(dataId))
+      }
+
+      getMovie()
+    }
+    if (type === 'serie') {
+      async function getSerie() {
+        setMovie(await getSerieVideos(dataId))
+      }
+
+      getSerie()
+    }
   }, [])
+
+  console.log(dataId)
 
   return (
     <Background onClick={() => setShowModal(false)}>

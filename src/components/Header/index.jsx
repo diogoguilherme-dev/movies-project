@@ -26,6 +26,9 @@ function Header() {
         <Li $isActive={pathname.includes('filmes')}>
           <Link to="/filmes">Filmes</Link>
         </Li>
+        <Li $isActive={pathname.includes('series')}>
+          <Link to="/series">Series</Link>
+        </Li>
       </Menu>
     </Container>
   )
