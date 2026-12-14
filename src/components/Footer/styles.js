@@ -1,14 +1,23 @@
+// src/components/Footer/styles.js
 import styled from 'styled-components'
 
-export const Container = styled.div`
+import { device } from '../../styles/breakpoints'
+
+export const Container = styled.footer`
   width: 100%;
-  height: 100px;
+  min-height: 100px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  gap: 30px;
+  justify-content: center;
   margin-top: 80px;
-  padding-left: 30px;
+  padding: 30px;
+
+  address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
 
   p {
     color: #fff;
@@ -18,5 +27,12 @@ export const Container = styled.div`
 
   span {
     font-weight: 700;
+  }
+
+  @media ${device.tablet} {
+    align-items: center;
+    text-align: center;
+    margin-top: 50px;
+    padding: 24px 16px;
   }
 `
