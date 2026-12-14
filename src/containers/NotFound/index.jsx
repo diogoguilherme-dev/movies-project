@@ -8,7 +8,7 @@ export function NotFound() {
     <>
       <InvalidInfo>
         <h2>
-          Erro 404 <span>(Rota encontrada).</span>
+          Erro 404 <span>(Rota não encontrada).</span>
         </h2>
         <button onClick={() => navigate('/')}>Retornar para HOME</button>
       </InvalidInfo>
