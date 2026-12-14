@@ -1,10 +1,10 @@
+// src/components/SpanGenres/index.jsx
 import { Container } from './styles'
 
 function SpanGenres({ genres }) {
   return (
-    <Container>
-      {genres &&
-        genres.map((genre) => <span key={genre.id}>{genre.name}</span>)}
+    <Container aria-label="Gêneros">
+      {genres && genres.map((genre) => <li key={genre.id}>{genre.name}</li>)}
     </Container>
   )
 }

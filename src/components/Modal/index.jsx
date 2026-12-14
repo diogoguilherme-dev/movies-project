@@ -4,41 +4,42 @@ import { getMovieVideos, getSerieVideos } from '../../services/getData'
 import { Background, Container } from './styles'
 
 function Modal({ type, dataId, setShowModal }) {
-  const [movie, setMovie] = useState()
+  const [videos, setVideos] = useState([])
 
   useEffect(() => {
-    if (type === 'filme') {
-      async function getMovie() {
-        setMovie(await getMovieVideos(dataId))
-      }
+    async function loadVideos() {
+      const isMovie = type === 'movie' || type === 'filme'
+      const result = isMovie
+        ? await getMovieVideos(dataId)
+        : await getSerieVideos(dataId)
 
-      getMovie()
+      setVideos(result || [])
     }
-    if (type === 'serie') {
-      async function getSerie() {
-        setMovie(await getSerieVideos(dataId))
-      }
 
-      getSerie()
+    if (dataId) {
+      loadVideos()
     }
-  }, [])
-
-  console.log(dataId)
+  }, [type, dataId])
 
   return (
     <Background onClick={() => setShowModal(false)}>
-      {movie && (
-        <Container>
+      <Container
+        role="dialog"
+        aria-modal="true"
+        aria-label="Player de trailer"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {videos.length > 0 ? (
           <iframe
-            src={`https://www.youtube.com/embed/${movie[0].key}`}
-            title={'Youtube Video Player'}
-            height="500px"
-            width="100%"
-          ></iframe>
-
-          <p>Clique fora para fechar</p>
-        </Container>
-      )}
+            src={`https://www.youtube.com/embed/${videos[0].key}`}
+            title="Youtube Video Player"
+            allowFullScreen
+          />
+        ) : (
+          <p>Trailer indisponível</p>
+        )}
+        <p>Clique fora para fechar</p>
+      </Container>
     </Background>
   )
 }
